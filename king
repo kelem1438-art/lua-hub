@@ -6,7 +6,7 @@ local RunService = game:GetService("RunService")
 local player = Players.LocalPlayer
 local PlayerGui = player:WaitForChild("PlayerGui")
 
--- HUMANOID FIX
+-- HUMANOID
 local function getHumanoid()
     local char = player.Character or player.CharacterAdded:Wait()
     return char:WaitForChild("Humanoid")
@@ -27,7 +27,6 @@ MainFrame.Position = UDim2.new(0.5, -190, 0.5, -260)
 MainFrame.BackgroundColor3 = Color3.fromRGB(20,20,20)
 MainFrame.Active = true
 MainFrame.Draggable = true
-
 Instance.new("UICorner", MainFrame)
 
 local Stroke = Instance.new("UIStroke", MainFrame)
@@ -36,7 +35,7 @@ Stroke.Thickness = 4
 -- TITLE
 local Title = Instance.new("TextLabel", MainFrame)
 Title.Size = UDim2.new(1,0,0,40)
-Title.Text = "👑 KING HUB | STABLE"
+Title.Text = "👑 KING HUB V5 PRO"
 Title.BackgroundTransparency = 1
 Title.TextColor3 = Color3.fromRGB(255,255,255)
 Title.TextSize = 20
@@ -91,39 +90,38 @@ player.CharacterAdded:Connect(function(char)
     h.JumpPower = savedJump
 end)
 
--- SPIN BOT (RESPAWN ETMƏYƏCƏK)
+-- SPIN BOT (RESPAWN ETMİR)
 local spin = false
-btn("Spin Bot (Fix)", 250, function()
+btn("Spin Bot", 250, function()
     spin = not spin
 end)
 
 RunService.RenderStepped:Connect(function()
     if spin and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
-        local root = player.Character.HumanoidRootPart
-        root.CFrame = root.CFrame * CFrame.Angles(0, math.rad(4), 0)
+        player.Character.HumanoidRootPart.CFrame *= CFrame.Angles(0, math.rad(5), 0)
     end
 end)
 
--- FLY (STABİL)
+-- FLY
 local fly = false
-btn("Fly (Toggle)", 300, function()
+btn("Fly Toggle", 300, function()
     fly = not fly
 end)
 
 RunService.RenderStepped:Connect(function()
     if fly and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
-        player.Character.HumanoidRootPart.Velocity = Vector3.new(0,40,0)
+        player.Character.HumanoidRootPart.Velocity = Vector3.new(0,50,0)
     end
 end)
 
--- ESP (STABİL)
-local espOn = false
+-- ESP
+local esp = false
 btn("RGB ESP", 350, function()
-    espOn = not espOn
+    esp = not esp
 end)
 
 RunService.RenderStepped:Connect(function()
-    if espOn then
+    if esp then
         for _, plr in pairs(Players:GetPlayers()) do
             if plr ~= player and plr.Character then
                 if not plr.Character:FindFirstChild("Highlight") then
@@ -136,7 +134,7 @@ RunService.RenderStepped:Connect(function()
     end
 end)
 
--- ANTI RAGDOLL (STABİL)
+-- ANTI RAGDOLL
 local function antiRagdoll(char)
     local humanoid = char:WaitForChild("Humanoid")
 
